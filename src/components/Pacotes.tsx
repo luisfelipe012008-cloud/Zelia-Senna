@@ -1,4 +1,4 @@
-import { PACOTES, whatsLink } from "../data";
+import { PACOTES, formatBRL, whatsLink } from "../data";
 import { CheckIcon, WhatsAppIcon } from "./Icons";
 
 export function Pacotes() {
@@ -20,44 +20,44 @@ export function Pacotes() {
             <article
               key={p.id}
               className={`relative flex flex-col rounded-3xl p-7 transition ${
-                p.featured
+                p.destaque
                   ? "bg-navy text-white shadow-2xl shadow-navy/30 ring-2 ring-gold xl:-my-4 xl:py-11"
                   : "border border-slate-200 bg-white shadow-sm hover:-translate-y-1 hover:shadow-lg"
               }`}
             >
-              {p.featured && (
+              {p.destaque && (
                 <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-gold px-4 py-1 text-xs font-extrabold tracking-wide whitespace-nowrap text-navy uppercase shadow">
                   ★ Mais Procurado
                 </span>
               )}
 
-              <h3 className={`text-lg font-extrabold ${p.featured ? "text-white" : ""}`}>{p.name}</h3>
-              <p className={`mt-1 text-sm ${p.featured ? "text-white/70" : "text-slate-500"}`}>
-                {p.aulas === 1 ? "1 aula prática" : `${p.aulas} aulas práticas`}
+              <h3 className={`text-lg font-extrabold ${p.destaque ? "text-white" : ""}`}>{p.titulo}</h3>
+              <p className={`mt-1 text-sm ${p.destaque ? "text-white/70" : "text-slate-500"}`}>
+                {p.quantidade === 1 ? "1 aula prática" : `${p.quantidade} aulas práticas`}
               </p>
 
-              <p className={`mt-6 text-[2.1rem] leading-none font-extrabold tracking-tight ${p.featured ? "text-white" : "text-navy"}`}>
-                {p.price}
+              <p className={`mt-6 text-[2.1rem] leading-none font-extrabold tracking-tight ${p.destaque ? "text-white" : "text-navy"}`}>
+                {formatBRL(p.preco)}
               </p>
-              <p className={`mt-2 text-sm font-semibold ${p.featured ? "text-gold" : "text-royal"}`}>
-                {p.perClass}
+              <p className={`mt-2 text-sm font-semibold ${p.destaque ? "text-gold" : "text-royal"}`}>
+                {formatBRL(p.porAula)} por aula
               </p>
 
               <p
                 className={`mt-5 mb-7 flex items-start gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold ${
-                  p.featured ? "bg-white/10 text-white" : "bg-mist text-slate-700"
+                  p.destaque ? "bg-white/10 text-white" : "bg-mist text-slate-700"
                 }`}
               >
-                <CheckIcon className={`mt-0.5 h-4 w-4 shrink-0 ${p.featured ? "text-gold" : "text-whats"}`} />
-                {p.note}
+                <CheckIcon className={`mt-0.5 h-4 w-4 shrink-0 ${p.destaque ? "text-gold" : "text-whats"}`} />
+                {p.nota}
               </p>
 
               <a
-                href={whatsLink(p.message)}
+                href={whatsLink(p.mensagem)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`mt-auto inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 font-bold transition ${
-                  p.featured
+                  p.destaque
                     ? "bg-whats text-white shadow-lg shadow-black/20 hover:bg-whats-dark"
                     : "border-2 border-whats text-[#128C4A] hover:bg-whats hover:text-white"
                 }`}

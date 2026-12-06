@@ -1,3 +1,5 @@
+import { AVULSA_PRECO, formatBRL } from "./pacotes";
+
 export const WHATSAPP_NUMBER = "5531996336481";
 export const WHATSAPP_DISPLAY = "(31) 99633-6481";
 export const INSTAGRAM_URL = "https://www.instagram.com/zellia_sena/";
@@ -57,57 +59,6 @@ export const MODALIDADES = [
   },
 ] as const;
 
-export type Pacote = {
-  id: string;
-  name: string;
-  aulas: number;
-  price: string;
-  perClass: string;
-  note: string;
-  featured?: boolean;
-  message: string;
-};
-
-export const PACOTES: Pacote[] = [
-  {
-    id: "avulsa",
-    name: "1 Aula Avulsa",
-    aulas: 1,
-    price: "R$ 85,00",
-    perClass: "R$ 85,00 por aula",
-    note: "Ideal para avaliação inicial ou treino pontual",
-    message: "Olá, Instrutora Zélia! Tenho interesse em 1 aula avulsa (R$ 85,00).",
-  },
-  {
-    id: "5",
-    name: "Pacote 5 Aulas",
-    aulas: 5,
-    price: "R$ 400,00",
-    perClass: "R$ 80,00 por aula",
-    note: "Economia de R$ 25,00",
-    message: "Olá, Instrutora Zélia! Tenho interesse no pacote de 5 aulas (R$ 400,00).",
-  },
-  {
-    id: "10",
-    name: "Pacote 10 Aulas",
-    aulas: 10,
-    price: "R$ 700,00",
-    perClass: "R$ 70,00 por aula",
-    note: "Economia de R$ 150,00",
-    featured: true,
-    message: "Olá, Instrutora Zélia! Tenho interesse no pacote de 10 aulas (R$ 700,00).",
-  },
-  {
-    id: "20",
-    name: "Pacote 20 Aulas",
-    aulas: 20,
-    price: "R$ 1.300,00",
-    perClass: "R$ 65,00 por aula",
-    note: "Economia de R$ 400,00",
-    message: "Olá, Instrutora Zélia! Tenho interesse no pacote de 20 aulas (R$ 1.300,00).",
-  },
-];
-
 export const FAQ = [
   {
     q: "Quais cidades e bairros você atende?",
@@ -123,6 +74,7 @@ export const FAQ = [
   },
   {
     q: "Posso começar com 1 aula avulsa antes de fechar um pacote?",
-    a: "Sim! Você pode agendar 1 aula avulsa por R$ 85,00 para conhecer a didática e, depois, migrar para um dos pacotes com desconto.",
+    a: `Sim! Você pode agendar 1 aula avulsa por ${formatBRL(AVULSA_PRECO)} para conhecer a didática e, depois, migrar para um dos pacotes com desconto.`,
   },
 ];
+export * from "./pacotes";
