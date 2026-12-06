@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-navy: #0a2540;
+  --color-navy-700: #12345a;
+  --color-royal: #1d4ed8;
+  --color-royal-50: #eff4ff;
+  --color-gold: #facc15;
+  --color-whats: #25d366;
+  --color-whats-dark: #1ebe5b;
+  --color-mist: #f8fafc;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-white font-sans text-slate-700 antialiased;
+  }
+  
+  h1,
+  h2,
+  h3 {
+    @apply text-navy;
+    letter-spacing: -0.02em;
+  }
+  }
+
+@layer components {
+/* Botão primário do WhatsApp */
+.btn-whats {
+  @apply inline-flex items-center justify-center gap-2 rounded-full text-center bg-whats px-6 py-3.5 font-bold text-white shadow-lg shadow-whats/25 transition hover:-translate-y-0.5 hover:bg-whats-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-whats;
+}
+
+.btn-outline {
+  @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-navy/15 bg-white px-6 py-3.5 font-bold text-navy transition hover:border-royal hover:text-royal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal;
+}
+
+.section-eyebrow {
+  @apply inline-flex items-center gap-2 text-xs font-bold tracking-[0.18em] text-royal uppercase;
+}
+}
+
+.road-pattern {
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--color-gold) 0 28px,
+    transparent 28px 52px
+  );
+}
