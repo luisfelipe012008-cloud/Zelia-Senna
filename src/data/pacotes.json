@@ -2,9 +2,9 @@
   {
     "id": "avulsa",
     "titulo": "1 Aula Avulsa",
-    "subtitulo": "Ideal para avaliação inicial ou treino pontual",
     "quantidade": 1,
-    "preco": 85
+    "preco": 80,
+    "subtitulo": "Ideal para avaliação inicial ou treino pontuall"
   },
   {
     "id": "5",
