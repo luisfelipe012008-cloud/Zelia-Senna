@@ -8,6 +8,7 @@ export const INSTAGRAM_HANDLE = "@zellia_sena";
 export const IMAGES = {
   logo: "/images/logo-zelia.webp",
   carro: "/images/carro-zelia.jpg",
+  cnh: "/images/cnh-do-brasil.png",
   instrutora: "/images/instrutora-zelia.jpg",
   aprovados: [
     "/images/aprovados/aluno-1.jpg",

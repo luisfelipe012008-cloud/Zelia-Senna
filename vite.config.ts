@@ -20,8 +20,21 @@ function detectGithubRepo(): string {
   return FALLBACK_REPO;
 }
 
+/**
+ * Endereço público do site, usado nas metatags de compartilhamento (WhatsApp exige URL absoluta).
+ * Ordem: variável SITE_URL (ex.: domínio próprio) → CF_PAGES_URL (definida pelo Cloudflare Pages no build).
+ */
+const SITE_URL = (process.env.SITE_URL || process.env.CF_PAGES_URL || "").replace(/\/+$/, "");
+
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [
+    react(),
+    tailwindcss(),
+    {
+      name: "site-url",
+      transformIndexHtml: (html) => html.replaceAll("%SITE_URL%", SITE_URL),
+    },
+  ],
   define: {
     __GITHUB_REPO__: JSON.stringify(detectGithubRepo()),
   },

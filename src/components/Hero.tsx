@@ -1,5 +1,6 @@
 import { IMAGES, MAIN_MESSAGE, whatsLink } from "../data";
 import { ArrowRightIcon, ClockIcon, HeartIcon, MapPinIcon, ShieldIcon, WhatsAppIcon } from "./Icons";
+import { CnhBadge } from "./CnhBadge";
 import { Monogram, SmartImage } from "./SmartImage";
 
 export function Hero() {
@@ -13,9 +14,10 @@ export function Hero() {
 
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.1fr_0.9fr]">
         <div className="text-center lg:text-left">
-          <span className="inline-flex items-center gap-2 rounded-full border border-gold/60 bg-gold/15 px-4 py-1.5 text-xs font-bold text-navy sm:text-sm">
-            <span className="h-2 w-2 rounded-full bg-gold" />
-            CNH do Brasil • Atendimento em Vespasiano e Região
+          <span className="inline-flex items-center gap-3 rounded-full border border-slate-200 bg-white py-1.5 pr-4 pl-2 text-xs font-bold text-navy shadow-sm sm:text-sm">
+            <CnhBadge />
+            <span className="h-5 w-px bg-slate-200" aria-hidden />
+            Atendimento em Vespasiano e Região
           </span>
 
           <h1 className="mt-6 text-4xl leading-[1.1] font-extrabold sm:text-5xl lg:text-[3.6rem]">

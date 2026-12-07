@@ -14,12 +14,12 @@ const LINKS = [
 export function Brand({ light = false }: { light?: boolean }) {
   return (
     <span className="flex items-center gap-3">
-      <span className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white shadow-sm ring-2 ring-gold/70">
+      <span className="flex h-12 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-slate-200">
         <SmartImage
           sources={[IMAGES.logo]}
           alt="Logomarca Instrutora Zélia Senna"
           loading="eager"
-          className="h-full w-full scale-[1.35] object-contain"
+          className="h-full w-full scale-[1.12] object-contain"
           fallback={<Monogram className="h-12 w-12 text-sm" />}
         />
       </span>
