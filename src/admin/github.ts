@@ -1,4 +1,4 @@
-import type { PacoteData } from "../data/pacotes";
+import { normalizarConfig, type PacotesConfig } from "../data/pacotes";
 
 export const PACOTES_PATH = "src/data/pacotes.json";
 export const COMMIT_MESSAGE = "chore: atualizar precos dos pacotes pelo painel admin";
@@ -65,16 +65,15 @@ export async function fetchPacotes(token: string, cfg: RepoConfig) {
   });
   if (!res.ok) return explain(res);
   const json = (await res.json()) as { sha: string; content: string };
-  const pacotes = JSON.parse(base64ToUtf8(json.content)) as PacoteData[];
-  return { sha: json.sha, pacotes };
+  return { sha: json.sha, config: normalizarConfig(JSON.parse(base64ToUtf8(json.content))) };
 }
 
 /** Busca o sha atual e grava o JSON novo com um commit na branch. */
-export async function savePacotes(token: string, cfg: RepoConfig, pacotes: PacoteData[]) {
+export async function savePacotes(token: string, cfg: RepoConfig, config: PacotesConfig) {
   const { sha } = await fetchPacotes(token, cfg);
   const body = {
     message: COMMIT_MESSAGE,
-    content: utf8ToBase64(JSON.stringify(pacotes, null, 2) + "\n"),
+    content: utf8ToBase64(JSON.stringify(config, null, 2) + "\n"),
     sha,
     branch: cfg.branch,
   };

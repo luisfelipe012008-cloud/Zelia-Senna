@@ -1,4 +1,4 @@
-import { AVULSA_PRECO, formatBRL } from "./pacotes";
+import { AVULSA_PRECO, EXIBIR_PRECOS, formatBRL } from "./pacotes";
 
 export const WHATSAPP_NUMBER = "5531996336481";
 export const WHATSAPP_DISPLAY = "(31) 99633-6481";
@@ -75,7 +75,7 @@ export const FAQ = [
   },
   {
     q: "Posso começar com 1 aula avulsa antes de fechar um pacote?",
-    a: `Sim! Você pode agendar 1 aula avulsa por ${formatBRL(AVULSA_PRECO)} para conhecer a didática e, depois, migrar para um dos pacotes com desconto.`,
+    a: `Sim! Você pode agendar 1 aula avulsa${EXIBIR_PRECOS ? ` por ${formatBRL(AVULSA_PRECO)}` : ""} para conhecer a didática e, depois, migrar para um dos pacotes com desconto.`,
   },
 ];
 export * from "./pacotes";

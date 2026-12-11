@@ -1,28 +1,31 @@
-[
-  {
-    "id": "avulsa",
-    "titulo": "1 Aula Avulsa",
-    "quantidade": 1,
-    "preco": 90,
-    "subtitulo": "Ideal para avaliação inicial ou treino pontual"
-  },
-  {
-    "id": "5",
-    "titulo": "Pacote 5 Aulas",
-    "quantidade": 5,
-    "preco": 400
-  },
-  {
-    "id": "10",
-    "titulo": "Pacote 10 Aulas",
-    "quantidade": 10,
-    "preco": 700,
-    "destaque": true
-  },
-  {
-    "id": "20",
-    "titulo": "Pacote 20 Aulas",
-    "quantidade": 20,
-    "preco": 1300
-  }
-]
+{
+  "exibirPrecos": false,
+  "pacotes": [
+    {
+      "id": "avulsa",
+      "titulo": "1 Aula Avulsa",
+      "quantidade": 1,
+      "preco": 90,
+      "subtitulo": "Ideal para avaliação inicial ou treino pontual"
+    },
+    {
+      "id": "5",
+      "titulo": "Pacote 5 Aulas",
+      "quantidade": 5,
+      "preco": 400
+    },
+    {
+      "id": "10",
+      "titulo": "Pacote 10 Aulas",
+      "quantidade": 10,
+      "preco": 700,
+      "destaque": true
+    },
+    {
+      "id": "20",
+      "titulo": "Pacote 20 Aulas",
+      "quantidade": 20,
+      "preco": 1300
+    }
+  ]
+}

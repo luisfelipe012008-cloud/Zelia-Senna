@@ -1,5 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
-import { PACOTES_DATA, calcularPacotes, formatBRL, type PacoteData } from "../data/pacotes";
+import {
+  PACOTES_CONFIG,
+  calcularPacotes,
+  formatBRL,
+  type PacoteData,
+  type PacotesConfig,
+} from "../data/pacotes";
 import { IMAGES } from "../data";
 import { fetchPacotes, savePacotes, type RepoConfig } from "./github";
 
@@ -49,12 +55,13 @@ export default function Admin() {
     }
     return defaultRepo();
   });
-  const [pacotes, setPacotes] = useState<PacoteData[]>(() => structuredClone(PACOTES_DATA));
-  const [original, setOriginal] = useState(() => JSON.stringify(PACOTES_DATA));
+  const [config, setConfig] = useState<PacotesConfig>(() => structuredClone(PACOTES_CONFIG));
+  const [original, setOriginal] = useState(() => JSON.stringify(PACOTES_CONFIG));
+  const { pacotes, exibirPrecos } = config;
   const [status, setStatus] = useState<Status>({ kind: "idle" });
 
-  const calculados = useMemo(() => calcularPacotes(pacotes), [pacotes]);
-  const changed = JSON.stringify(pacotes) !== original;
+  const calculados = useMemo(() => calcularPacotes(pacotes, exibirPrecos), [pacotes, exibirPrecos]);
+  const changed = JSON.stringify(config) !== original;
   const invalid = pacotes.some((p) => !p.titulo.trim() || !(p.preco > 0));
   const busy = status.kind === "busy";
 
@@ -84,7 +91,15 @@ export default function Admin() {
   }
 
   function update(i: number, patch: Partial<PacoteData>) {
-    setPacotes((list) => list.map((p, idx) => (idx === i ? { ...p, ...patch } : p)));
+    setConfig((c) => ({
+      ...c,
+      pacotes: c.pacotes.map((p, idx) => (idx === i ? { ...p, ...patch } : p)),
+    }));
+    if (status.kind !== "busy") setStatus({ kind: "idle" });
+  }
+
+  function toggleExibirPrecos(value: boolean) {
+    setConfig((c) => ({ ...c, exibirPrecos: value }));
     if (status.kind !== "busy") setStatus({ kind: "idle" });
   }
 
@@ -92,8 +107,8 @@ export default function Admin() {
     if (!t.trim()) return setStatus({ kind: "error", text: "Informe o token para carregar do GitHub." });
     setStatus({ kind: "busy", text: "Carregando preços atuais do GitHub…" });
     try {
-      const { pacotes: remote } = await fetchPacotes(t.trim(), repo);
-      setPacotes(remote);
+      const { config: remote } = await fetchPacotes(t.trim(), repo);
+      setConfig(remote);
       setOriginal(JSON.stringify(remote));
       setStatus({ kind: "ok", text: "Preços atuais carregados do GitHub." });
     } catch (e) {
@@ -106,18 +121,19 @@ export default function Admin() {
     if (invalid) return setStatus({ kind: "error", text: "Preencha um título e um preço maior que zero em todos os pacotes." });
     setStatus({ kind: "busy", text: "Publicando no GitHub…" });
     try {
-      const clean = pacotes.map((p) => {
+      const cleanPacotes = pacotes.map((p) => {
         const out: PacoteData = { id: p.id, titulo: p.titulo.trim(), quantidade: p.quantidade, preco: Math.round(p.preco * 100) / 100 };
         if (p.subtitulo?.trim()) out.subtitulo = p.subtitulo.trim();
         if (p.destaque) out.destaque = true;
         return out;
       });
+      const clean: PacotesConfig = { exibirPrecos, pacotes: cleanPacotes };
       const { commitUrl } = await savePacotes(token.trim(), repo, clean);
-      setPacotes(clean);
+      setConfig(clean);
       setOriginal(JSON.stringify(clean));
       setStatus({
         kind: "ok",
-        text: "Preços salvos! O site no Cloudflare Pages será atualizado em cerca de 45 segundos.",
+        text: "Alterações salvas! O site no Cloudflare Pages será atualizado em cerca de 45 segundos.",
         link: commitUrl,
       });
     } catch (e) {
@@ -236,6 +252,31 @@ export default function Admin() {
           </details>
         </section>
 
+        {/* Visibilidade dos preços */}
+        <section className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200/70">
+          <label className="flex cursor-pointer items-center justify-between gap-4">
+            <span className="font-extrabold text-navy">Exibir preços publicamente no site</span>
+            <input
+              type="checkbox"
+              role="switch"
+              checked={exibirPrecos}
+              disabled={busy}
+              onChange={(e) => toggleExibirPrecos(e.target.checked)}
+              aria-describedby="exibir-precos-ajuda"
+              className="peer sr-only"
+            />
+            <span
+              aria-hidden
+              className="relative h-7 w-12 shrink-0 rounded-full bg-slate-300 transition peer-checked:bg-royal peer-focus-visible:ring-2 peer-focus-visible:ring-royal peer-focus-visible:ring-offset-2 after:absolute after:top-1 after:left-1 after:h-5 after:w-5 after:rounded-full after:bg-white after:shadow after:transition peer-checked:after:translate-x-5"
+            />
+          </label>
+          <p id="exibir-precos-ajuda" className="mt-2 text-sm text-slate-600">
+            {exibirPrecos
+              ? "Ligado: o site mostra os valores em R$ de cada pacote."
+              : "Desligado: o site mostra “Valores sob consulta” e o botão para perguntar o valor no WhatsApp. Você ainda pode editar os preços abaixo."}
+          </p>
+        </section>
+
         {/* Pacotes */}
         <section className="space-y-4">
           {calculados.map((c, i) => {
@@ -268,7 +309,7 @@ export default function Admin() {
                     </label>
                     <label className="block">
                       <span className="text-sm font-bold text-navy">
-                        Subtítulo <span className="font-normal text-slate-500">(opcional — vazio mostra a economia)</span>
+                        Subtítulo <span className="font-normal text-slate-500">(opcional — vazio mostra um texto sobre a economia)</span>
                       </span>
                       <input
                         value={p.subtitulo ?? ""}

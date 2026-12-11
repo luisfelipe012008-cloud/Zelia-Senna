@@ -1,4 +1,4 @@
-import { PACOTES, formatBRL, whatsLink } from "../data";
+import { EXIBIR_PRECOS, PACOTES, formatBRL, whatsLink } from "../data";
 import { CheckIcon, WhatsAppIcon } from "./Icons";
 
 export function Pacotes() {
@@ -36,12 +36,24 @@ export function Pacotes() {
                 {p.quantidade === 1 ? "1 aula prática" : `${p.quantidade} aulas práticas`}
               </p>
 
-              <p className={`mt-6 text-[2.1rem] leading-none font-extrabold tracking-tight ${p.destaque ? "text-white" : "text-navy"}`}>
-                {formatBRL(p.preco)}
-              </p>
-              <p className={`mt-2 text-sm font-semibold ${p.destaque ? "text-gold" : "text-royal"}`}>
-                {formatBRL(p.porAula)} por aula
-              </p>
+              {EXIBIR_PRECOS ? (
+                <>
+                  <p className={`mt-6 text-[2.1rem] leading-none font-extrabold tracking-tight ${p.destaque ? "text-white" : "text-navy"}`}>
+                    {formatBRL(p.preco)}
+                  </p>
+                  <p className={`mt-2 text-sm font-semibold ${p.destaque ? "text-gold" : "text-royal"}`}>
+                    {formatBRL(p.porAula)} por aula
+                  </p>
+                </>
+              ) : (
+                <p
+                  className={`mt-6 self-start rounded-full border px-3.5 py-1.5 text-sm font-semibold ${
+                    p.destaque ? "border-gold/50 text-gold" : "border-royal/20 bg-royal-50 text-royal"
+                  }`}
+                >
+                  Valores sob consulta
+                </p>
+              )}
 
               <p
                 className={`mt-5 mb-7 flex items-start gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold ${
@@ -56,14 +68,14 @@ export function Pacotes() {
                 href={whatsLink(p.mensagem)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`mt-auto inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 font-bold transition ${
+                className={`mt-auto inline-flex w-full items-center justify-center gap-2 rounded-full ${EXIBIR_PRECOS ? "px-5" : "px-3 text-sm"} py-3 font-bold transition ${
                   p.destaque
                     ? "bg-whats text-white shadow-lg shadow-black/20 hover:bg-whats-dark"
                     : "border-2 border-whats text-[#128C4A] hover:bg-whats hover:text-white"
                 }`}
               >
-                <WhatsAppIcon className="h-4 w-4" />
-                Escolher este pacote
+                <WhatsAppIcon className="h-4 w-4 shrink-0" />
+                {EXIBIR_PRECOS ? "Escolher este pacote" : "Consultar valor no WhatsApp"}
               </a>
             </article>
           ))}
