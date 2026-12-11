@@ -14,12 +14,12 @@ export function Aprovados() {
           </p>
         </div>
 
-        <ul className="mt-14 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+        <ul className="mt-14 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
           {IMAGES.aprovados.map((src, i) => (
             <li
               key={src}
               className={`group relative overflow-hidden rounded-3xl bg-mist shadow-sm ring-1 ring-slate-200/70 ${
-                i % 2 === 1 ? "lg:translate-y-6" : ""
+                i % 3 === 1 ? "lg:translate-y-6" : ""
               }`}
             >
               <img

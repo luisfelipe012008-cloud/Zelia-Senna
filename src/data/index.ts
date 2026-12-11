@@ -15,6 +15,8 @@ export const IMAGES = {
     "/images/aprovados/aluno-2.jpg",
     "/images/aprovados/aluno-3.jpg",
     "/images/aprovados/aluno-4.jpg",
+    "/images/aprovados/aluno-5.jpg",
+    "/images/aprovados/aluno-6.jpg",
   ],
 };
 

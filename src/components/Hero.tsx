@@ -62,8 +62,8 @@ export function Hero() {
         <div className="relative mx-auto w-full max-w-md">
           <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border-4 border-white bg-slate-100 shadow-xl shadow-slate-900/10">
             <SmartImage
-              sources={[IMAGES.instrutora, IMAGES.aprovados[2]]}
-              alt="Instrutora Zélia Senna ao lado de uma aluna aprovada"
+              sources={[IMAGES.aprovados[5], IMAGES.aprovados[2]]}
+              alt="Instrutora Zélia Senna ao lado de um aluno aprovado"
               loading="eager"
               className="h-full w-full object-cover object-top"
               fallback={
