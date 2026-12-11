@@ -25,8 +25,22 @@ const PILARES = [
   },
 ];
 
+const CREDENCIAIS = [
+  {
+    icon: BookIcon,
+    title: "Formação pelo CENTEC",
+    text: "Curso de Formação de Instrutor de Trânsito, 180 horas/aula, concluído em 2017",
+  },
+  {
+    icon: ShieldIcon,
+    title: "Veículo com duplo comando",
+    text: "Freio e embreagem também do lado da instrutora, para mais segurança",
+  },
+];
+
 const VEICULO_ITENS = [
   "Fiat Mobi identificado para aulas práticas",
+  "Duplo comando de freio e embreagem",
   "Carro compacto, ideal para aprender baliza e manobras",
   "Ambiente confortável para você ganhar confiança",
 ];
@@ -59,6 +73,19 @@ export function Sobre() {
             </div>
           ))}
         </div>
+
+        {/* Credenciais */}
+        <ul className="mt-5 grid gap-5 rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm md:grid-cols-2">
+          {CREDENCIAIS.map(({ icon: Icon, title, text }) => (
+            <li key={title} className="flex items-start gap-4">
+              <Icon className="mt-0.5 h-6 w-6 shrink-0 text-royal" />
+              <div>
+                <p className="font-extrabold text-navy">{title}</p>
+                <p className="mt-1 text-sm leading-relaxed text-slate-600">{text}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
 
         {/* O Veículo */}
         <div

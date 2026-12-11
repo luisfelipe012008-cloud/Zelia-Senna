@@ -62,20 +62,20 @@ export const MODALIDADES = [
 
 export const FAQ = [
   {
-    q: "Quais cidades e bairros você atende?",
-    a: "Atendo Vespasiano e região metropolitana. O ponto de encontro para a aula é combinado diretamente pelo WhatsApp, de acordo com a sua localização e a sua conveniência.",
+    q: "O carro possui duplo comando de segurança?",
+    a: "Sim! O Fiat Mobi das aulas é equipado com duplo comando de freio e embreagem. Assim, a instrutora pode intervir sempre que necessário e você pratica com mais tranquilidade.",
   },
   {
-    q: "Já tenho CNH mas tenho medo de dirigir, as aulas servem para mim?",
-    a: "Sim! O treinamento para habilitados é adaptado ao ritmo de cada aluno. Começamos em vias tranquilas e, conforme a sua confiança cresce, avançamos para o trânsito mais intenso, ladeiras, estacionamentos e rodovias.",
+    q: "Já sou habilitado(a) e tenho medo de dirigir, posso treinar no meu próprio carro?",
+    a: "As aulas para habilitados são adaptadas ao seu ritmo, começando em vias tranquilas até o trânsito mais intenso. Se você prefere treinar no seu próprio carro, conte pelo WhatsApp para combinarmos a melhor forma.",
   },
   {
-    q: "Como funciona o agendamento dos horários?",
-    a: "Os horários são flexíveis e combinados diretamente pelo WhatsApp, conforme a sua disponibilidade.",
+    q: "Quais regiões e bairros são atendidos?",
+    a: "O atendimento é em Vespasiano, São José da Lapa, Lagoa Santa e região. O bairro e o ponto de encontro são combinados diretamente pelo WhatsApp.",
   },
   {
-    q: "Posso começar com 1 aula avulsa antes de fechar um pacote?",
-    a: `Sim! Você pode agendar 1 aula avulsa${EXIBIR_PRECOS ? ` por ${formatBRL(AVULSA_PRECO)}` : ""} para conhecer a didática e, depois, migrar para um dos pacotes com desconto.`,
+    q: "Como funcionam os horários e pacotes de aulas?",
+    a: `Os horários são flexíveis e combinados pelo WhatsApp, conforme a disponibilidade. Você pode começar com 1 aula avulsa${EXIBIR_PRECOS ? ` por ${formatBRL(AVULSA_PRECO)}` : ""} para conhecer a didática ou escolher um pacote de 5, 10 ou 20 aulas.`,
   },
 ];
 export * from "./pacotes";
